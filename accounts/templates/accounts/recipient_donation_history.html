@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation History | FoodBridge</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 35px 20px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f1;
+            color: #194b3b;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .back {
+            color: #194b3b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        h1 {
+            margin-top: 30px;
+        }
+
+        .subtitle {
+            color: #68756e;
+        }
+
+        .item {
+            background: white;
+            padding: 24px;
+            margin: 18px 0;
+            border: 1px solid #e2e8e1;
+            border-radius: 16px;
+        }
+
+        .success {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: #e5eee7;
+            color: #194b3b;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            color: #68756e;
+        }
+
+        .detail {
+            color: #68756e;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a class="back" href="/accounts/recipient-dashboard/">← Dashboard</a>
+
+        <h1>Donation History</h1>
+        <p class="subtitle">Food successfully received by your organization.</p>
+
+        {% for donation in donations %}
+        <div class="item">
+            <h2>{{ donation.donation.food_name }}</h2>
+
+            <p class="detail">
+                Donated by: {{ donation.donation.ngo.name }}<br>
+                Quantity received: {{ donation.requested_quantity }}
+                {{ donation.donation.quantity_unit }}<br>
+                Completed: {{ donation.updated_at|date:"d M Y, h:i A" }}
+            </p>
+
+            <span class="success">✓ Successfully Delivered</span>
+        </div>
+        {% empty %}
+        <div class="empty">
+            Your organization has not received any completed donations yet.
+        </div>
+        {% endfor %}
+    </div>
+</body>
+
+</html>

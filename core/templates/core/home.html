@@ -1,0 +1,507 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodBridge | Share Food, Share Hope</title>
+    <style>
+        :root {
+            --fb-forest: #143628;
+            --fb-forest-dark: #0a1f16;
+            --fb-pine: #0f2b1f;
+            --fb-sage: #2d6a4f;
+            --fb-mint: #74c69d;
+            --fb-sage-soft: #e3eee7;
+            --fb-sage-band: #d7e6dd;
+            --fb-cream: #f2f5f1;
+            --fb-border: #c5d6cb;
+            --fb-text: #14241d;
+            --fb-muted: #41594e;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--fb-cream);
+            color: var(--fb-text);
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Login Notice Banner */
+        .login-notice {
+            background-color: var(--fb-sage-soft);
+            border: 1px solid var(--fb-forest);
+            color: var(--fb-forest-dark);
+            padding: 12px 22px;
+            margin: 14px auto;
+            max-width: 820px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 0.94rem;
+            box-shadow: 0 8px 20px rgba(20, 54, 40, 0.08);
+        }
+
+        .login-notice a {
+            color: var(--fb-forest);
+            font-weight: 700;
+            text-decoration: underline;
+            margin-left: 6px;
+        }
+
+        /* Reveal on Scroll Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Full-Bleed Rich Animated Hero */
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 10%, #2d6a4f 0%, #113224 44%, #071710 100%);
+            color: #ffffff;
+            padding: 72px 24px 68px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        /* Dramatic Glowing Ring (about.google style, in emerald/mint) */
+        .hero-banner::before {
+            content: "";
+            position: absolute;
+            width: 760px;
+            height: 760px;
+            border-radius: 50%;
+            border: 3px solid rgba(183, 228, 199, 0.28);
+            top: -420px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow:
+                0 0 90px 25px rgba(116, 198, 157, 0.28),
+                0 0 180px 60px rgba(64, 145, 108, 0.22),
+                inset 0 0 80px rgba(183, 228, 199, 0.16);
+            pointer-events: none;
+            animation: pulseGlow 6s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                opacity: 0.85;
+                transform: translateX(-50%) scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1.04);
+            }
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .eyebrow-pill {
+            display: inline-block;
+            background: rgba(116, 198, 157, 0.16);
+            border: 1px solid rgba(183, 228, 199, 0.34);
+            color: #e6f4ec;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-banner h1 {
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            line-height: 1.07;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            margin: 0 auto 16px;
+        }
+
+        .hero-banner p {
+            font-size: 1.08rem;
+            line-height: 1.6;
+            color: #cfe3d8;
+            max-width: 580px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero-actions a.btn-primary,
+        .hero-actions a.btn-secondary {
+            display: inline-block !important;
+            text-decoration: none !important;
+            font-weight: 700 !important;
+            font-size: 0.94rem !important;
+            padding: 13px 28px !important;
+            border-radius: 999px !important;
+            margin: 0 !important;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+
+        .hero-actions a.btn-primary {
+            background-color: #ffffff !important;
+            color: var(--fb-forest-dark) !important;
+            border: 1px solid #ffffff !important;
+        }
+
+        .hero-actions a.btn-primary:hover {
+            background-color: #e6f4ec !important;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+        }
+
+        .hero-actions a.btn-secondary {
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.38) !important;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-actions a.btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.22) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Tinted Sage Band behind the 3-column grid (replaces plain white) */
+        .cards-band {
+            background-color: #f8f9f6;
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(45, 90, 67, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(20, 54, 40, 0.12) 0%, transparent 45%),
+                radial-gradient(#c6d6cd 1px, transparent 1px);
+            background-size: auto, auto, 24px 24px;
+            padding: 48px 24px 56px;
+            box-sizing: border-box;
+        }
+
+        .home-container {
+            max-width: 1240px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .g-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            margin-bottom: 44px;
+        }
+
+        /* Scoped overrides so core/style.css can't tint or pad the cards */
+        main a.g-card,
+        main a.g-card:first-of-type,
+        main a.g-card:nth-of-type(2),
+        main a.g-card:nth-of-type(3),
+        main a.g-card:hover {
+            display: flex !important;
+            flex-direction: column !important;
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            color: var(--fb-text) !important;
+            border: 1px solid var(--fb-border) !important;
+            border-radius: 18px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            overflow: hidden !important;
+            text-decoration: none !important;
+            text-align: left !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            box-shadow: 0 10px 26px rgba(15, 43, 31, 0.06) !important;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s ease,
+                border-color 0.28s ease;
+        }
+
+        main a.g-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 38px rgba(15, 43, 31, 0.14) !important;
+            border-color: var(--fb-sage) !important;
+        }
+
+        .g-card-visual {
+            height: 175px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visual-1 {
+            background: linear-gradient(135deg, #0d2b1f 0%, #2d6a4f 100%);
+        }
+
+        .visual-2 {
+            background: linear-gradient(135deg, #163f2e 0%, #40916c 60%, #74c69d 100%);
+        }
+
+        .visual-3 {
+            background: linear-gradient(135deg, #0a1f16 0%, #1b4332 55%, #52b788 100%);
+        }
+
+        .visual-pill {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.04em;
+            padding: 10px 20px;
+            border-radius: 999px;
+        }
+
+        .g-card-body {
+            padding: 22px 24px 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+            min-height: 120px;
+            background: #ffffff;
+        }
+
+        .g-card-body p {
+            margin: 0;
+            font-size: 1.06rem;
+            line-height: 1.48;
+            font-weight: 500;
+            color: var(--fb-text) !important;
+        }
+
+        .g-card-arrow {
+            margin-top: 18px;
+            display: flex;
+            justify-content: flex-end;
+            font-size: 1.25rem;
+            color: var(--fb-forest) !important;
+            transition: transform 0.2s ease;
+        }
+
+        main a.g-card:hover .g-card-arrow {
+            transform: translate(3px, -3px);
+        }
+
+        /* Rich Forest-Green Mission Banner */
+        .mission-strip {
+            background: linear-gradient(135deg, var(--fb-pine) 0%, #1d4e39 100%);
+            color: #ffffff;
+            border-radius: 22px;
+            padding: 40px 44px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+            box-shadow: 0 18px 36px rgba(10, 31, 22, 0.16);
+        }
+
+        .mission-strip h2 {
+            margin: 0 0 8px;
+            font-size: 1.65rem;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+
+        .mission-strip p {
+            margin: 0;
+            color: #d4e6dc;
+            font-size: 1rem;
+            max-width: 640px;
+            line-height: 1.58;
+        }
+
+        main a.mission-cta {
+            display: inline-block !important;
+            background: #ffffff !important;
+            color: var(--fb-forest-dark) !important;
+            text-decoration: none !important;
+            font-weight: 700 !important;
+            font-size: 0.94rem !important;
+            padding: 13px 26px !important;
+            border-radius: 999px !important;
+            white-space: nowrap;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        main a.mission-cta:hover {
+            background: #e6f4ec !important;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 900px) {
+            .g-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-strip {
+                padding: 30px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>FoodBridge</h2>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            {% if user.is_authenticated %}
+            <a href="{% url 'available_food' %}">Find Food</a>
+            {% else %}
+            <a href="#login-required" onclick="showLoginNotice(event)">Find Food</a>
+            {% endif %}
+            <a href="{% url 'login' %}">Login</a>
+        </nav>
+
+        <a href="{% url 'register_organization' %}">Get Started</a>
+    </header>
+
+    <div id="login-notice" class="login-notice" style="display: none;">
+        Please log in first to access donations and food requests.
+        <a href="{% url 'login' %}">Go to Login →</a>
+    </div>
+
+    <section class="hero-banner">
+        <div class="hero-inner reveal">
+            <span class="eyebrow-pill">Fight Food Waste. Feed Hope.</span>
+            <h1>Every Meal Deserves A Second Chance.</h1>
+            <p>
+                Connecting surplus food from verified NGOs with organizations
+                that need it—reducing food waste and building a hunger-free community.
+            </p>
+            <div class="hero-actions">
+                {% if user.is_authenticated %}
+                <a href="{% url 'create_food_donation' %}" class="btn-primary">Donate Food</a>
+                <a href="{% url 'available_food' %}" class="btn-secondary">Find Food</a>
+                {% else %}
+                <a href="#login-required" onclick="showLoginNotice(event)" class="btn-primary">Donate Food</a>
+                <a href="#login-required" onclick="showLoginNotice(event)" class="btn-secondary">Find Food</a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <main class="cards-band">
+        <div class="home-container">
+
+            <section class="g-grid reveal">
+                <a href="{% url 'about' %}" class="g-card">
+                    <div class="g-card-visual visual-1">
+                        <span class="visual-pill">Verified Network</span>
+                    </div>
+                    <div class="g-card-body">
+                        <p>Every NGO and recipient organization is verified by an admin before accessing donations.</p>
+                        <div class="g-card-arrow">↗</div>
+                    </div>
+                </a>
+
+                {% if user.is_authenticated %}
+                <a href="{% url 'available_food' %}" class="g-card">
+                    {% else %}
+                    <a href="#login-required" onclick="showLoginNotice(event)" class="g-card">
+                        {% endif %}
+                        <div class="g-card-visual visual-2">
+                            <span class="visual-pill">Live Food Matching</span>
+                        </div>
+                        <div class="g-card-body">
+                            <p>Explore surplus food donations in real time with exact remaining quantities and
+                                deadlines.</p>
+                            <div class="g-card-arrow">↗</div>
+                        </div>
+                    </a>
+
+                    <a href="{% url 'about' %}" class="g-card">
+                        <div class="g-card-visual visual-3">
+                            <span class="visual-pill">OTP &amp; Photo Proof</span>
+                        </div>
+                        <div class="g-card-body">
+                            <p>Every delivery is confirmed with a secure 6-digit OTP and photo proof for full
+                                accountability.</p>
+                            <div class="g-card-arrow">↗</div>
+                        </div>
+                    </a>
+            </section>
+
+            <section id="mission" class="mission-strip reveal">
+                <div>
+                    <h2 style="color: #143628;">Our Mission: Zero wasted meals.</h2>
+
+                    <p>
+                        FoodBridge connects donors, NGOs, and recipient organizations to
+                        make surplus food safely and quickly accessible to those in need.
+                    </p>
+                </div>
+                <a href="{% url 'about' %}" class="mission-cta">About FoodBridge →</a>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 FoodBridge. Together, we make a difference.</p>
+    </footer>
+
+    <script>
+        function showLoginNotice(event) {
+            event.preventDefault();
+            const notice = document.getElementById("login-notice");
+            notice.style.display = "block";
+            notice.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                    }
+                });
+            },
+            { threshold: 0.1 }
+        );
+
+        document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    </script>
+
+</body>
+
+</html>

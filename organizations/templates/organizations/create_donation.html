@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Food | FoodBridge</title>
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+    <style>
+        body {
+            background: #F4F6F1;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            color: #102D25;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 55px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(16, 45, 37, .07);
+        }
+
+        h1 {
+            color: #194638;
+        }
+
+        .subtitle {
+            color: #68786D;
+            margin-bottom: 30px;
+        }
+
+        form p {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        input,
+        select,
+        textarea {
+            padding: 12px;
+            border: 1px solid #D5DED5;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #194638;
+            color: white;
+            border: 0;
+            padding: 14px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #102D25;
+        }
+
+        a {
+            color: #38745A;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <a href="/accounts/ngo-dashboard/">← Back to Dashboard</a>
+
+        <h1>Share Surplus Food</h1>
+        <p class="subtitle">
+            Help good food reach organizations that need it.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Publish Donation →</button>
+        </form>
+    </main>
+</body>
+
+</html>

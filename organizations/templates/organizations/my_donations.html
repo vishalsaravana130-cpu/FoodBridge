@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Donations | FoodBridge</title>
+    <link rel="stylesheet" href="/static/core/style.css">
+    <style>
+        .donations-container {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .donation-card {
+            background: white;
+            border: 1px solid #e1e9e1;
+            border-radius: 16px;
+            padding: 28px;
+            margin: 20px 0;
+        }
+
+        .donation-card h2 {
+            color: #173d30;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 20px;
+            background: #e7f1e8;
+            color: #246044;
+            font-weight: bold;
+        }
+
+        .back-link {
+            color: #246044;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h2>FoodBridge.</h2>
+        <a href="/accounts/ngo-dashboard/">Dashboard</a>
+    </header>
+
+    <main class="donations-container">
+        <h1>My Donations</h1>
+        <p>Manage and monitor the food shared by {{ organization.name }}.</p>
+
+        {% if donations %}
+        {% for donation in donations %}
+        <article class="donation-card">
+            <h2>{{ donation.food_name }}</h2>
+            <span class="status">{{ donation.get_status_display }}</span>
+            <p><strong>Category:</strong> {{ donation.get_category_display }}</p>
+            <p><strong>Quantity:</strong> {{ donation.quantity }} {{ donation.quantity_unit }}</p>
+            <p><strong>Available until:</strong> {{ donation.available_until|date:"d M Y, h:i A" }}</p>
+            <p><strong>Added:</strong> {{ donation.created_at|date:"d M Y, h:i A" }}</p>
+            {% if donation.description %}
+            <p>{{ donation.description }}</p>
+            {% endif %}
+        </article>
+        {% endfor %}
+        {% else %}
+        <div class="donation-card">
+            <p>You haven't created any donations yet.</p>
+        </div>
+        {% endif %}
+
+        <p><a class="back-link" href="/accounts/ngo-dashboard/">← Back to Dashboard</a></p>
+    </main>
+</body>
+
+</html>

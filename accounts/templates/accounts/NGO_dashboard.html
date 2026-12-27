@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Dashboard | FoodBridge</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6f1;
+            color: #193b2d;
+            line-height: 1.6;
+        }
+
+        header {
+            background: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e8ece6;
+        }
+
+        header h2 {
+            font-size: 25px;
+            color: #204735;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #204735;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logout-btn {
+            background: transparent;
+            color: #204735;
+            border: 1px solid #204735;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .logout-btn:hover {
+            background: #204735;
+            color: white;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 45px 25px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #173d2d, #285c43);
+            color: white;
+            padding: 42px;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(23, 61, 45, 0.12);
+        }
+
+        .welcome .eyebrow {
+            color: #c4d9c9;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .welcome h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #dce9df;
+            margin-top: 6px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin: 30px 0 45px;
+        }
+
+        .card {
+            display: block;
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: #193b2d;
+            border: 1px solid #edf0e9;
+            transition: 0.25s ease;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.025);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.07);
+            border-color: #c6d8c9;
+        }
+
+        .card-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: #eaf1e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #77847b;
+            font-size: 14px;
+        }
+
+        .dashboard-section {
+            margin-top: 20px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            font-size: 23px;
+        }
+
+        .notification-count {
+            background: #e5eee5;
+            color: #285c43;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .dashboard-card {
+            background: white;
+            border: 1px solid #e9eee7;
+            border-radius: 15px;
+            padding: 24px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.025);
+        }
+
+        .notification-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-card h3 {
+            font-size: 17px;
+            color: #204735;
+        }
+
+        .dashboard-card p {
+            color: #66756b;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .dashboard-card small {
+            color: #9aa49c;
+            font-size: 12px;
+        }
+
+        .notification-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #98733b;
+            background: #f8f1df;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 10px 22px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .request-actions {
+            margin-top: 20px;
+            padding-top: 17px;
+            border-top: 1px solid #edf0eb;
+        }
+
+        .request-actions form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .approve-btn {
+            background: #245b3e;
+            color: white;
+        }
+
+        .reject-btn {
+            background: #f8e9e7;
+            color: #a33e36;
+        }
+
+        .delivery-form {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f1f5ef;
+            border: 1px solid #dce8dc;
+            border-radius: 12px;
+        }
+
+        .delivery-form h4 {
+            margin-bottom: 8px;
+            color: #204735;
+        }
+
+        .delivery-form label {
+            display: block;
+            margin: 12px 0 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #405b49;
+        }
+
+        .delivery-form input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d5dfd5;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .delivery-btn {
+            margin-top: 16px;
+            background: #245b3e;
+            color: white;
+        }
+
+        .delivered-label {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 6px 12px;
+            background: #e2f1e5;
+            color: #28613e;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px;
+            color: #829087;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #99a49b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 750px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome {
+                padding: 28px;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+
+            main {
+                padding: 30px 18px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .notification-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .request-actions form {
+                width: 100%;
+            }
+
+            .request-actions button {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>FoodBridge.</h2>
+        <div class="header-actions">
+            <a href="/">Home ↗</a>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+            <p class="eyebrow">NGO Dashboard</p>
+            <h1>Welcome, {{ organization.name }}!</h1>
+            <p>Your efforts can make a difference every day.</p>
+            <p>📍 {{ organization.city }}, {{ organization.state }}</p>
+        </section>
+
+        <section class="cards">
+
+            <a href="/organizations/create-donation/" class="card">
+                <div class="card-icon">＋</div>
+                <h3>Donate Food</h3>
+                <p>Share surplus food with organizations in need.</p>
+            </a>
+
+            <a href="/organizations/my-donations/" class="card">
+                <div class="card-icon">📦</div>
+                <h3>My Donations</h3>
+                <p>Manage and monitor your food donations.</p>
+            </a>
+
+            <a href="/organizations/donation-history/" class="card">
+                <div class="card-icon">◷</div>
+                <h3>Donation History</h3>
+                <p>View your previous contributions.</p>
+            </a>
+
+        </section>
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>Notifications</h2>
+                <span class="notification-count">Activity</span>
+            </div>
+
+            {% if notifications %}
+
+            {% for notification in notifications %}
+
+            <div class="dashboard-card">
+
+                <div class="notification-top">
+                    <h3>{{ notification.title }}</h3>
+
+                    {% if notification.food_request and notification.food_request.status == "PENDING" %}
+                    <span class="notification-label">Pending request</span>
+                    {% endif %}
+                </div>
+
+                <p>{{ notification.message }}</p>
+
+                <small>
+                    {{ notification.created_at|date:"d M Y, h:i A" }}
+                </small>
+                {% if not notification.is_read %}
+                <form method="POST" action="{% url 'mark_notification_read' notification.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Mark as Read</button>
+                </form>
+                {% else %}
+                <span>✓ Read</span>
+                {% endif %}
+
+                {% if notification.food_request and notification.food_request.status == "PENDING" %}
+
+                <div class="request-actions">
+                    <form method="POST" action="{% url 'update_food_request' notification.food_request.id %}">
+                        {% csrf_token %}
+
+                        <button type="submit" name="action" value="approve" class="approve-btn">
+                            ✓ Approve
+                        </button>
+
+                        <button type="submit" name="action" value="reject" class="reject-btn">
+                            ✕ Reject
+                        </button>
+                    </form>
+                </div>
+
+                {% endif %}
+
+
+                {% if notification.food_request %}
+
+                {% if notification.food_request.status == "APPROVED" %}
+
+                <div class="delivery-form">
+                    <h4>Confirm Food Delivery</h4>
+                    <p>Enter the recipient's OTP and upload delivery proof.</p>
+
+                    <form method="POST" enctype="multipart/form-data"
+                        action="{% url 'confirm_delivery' notification.food_request.id %}">
+
+                        {% csrf_token %}
+
+                        <label>Recipient's 6-digit OTP</label>
+                        <input type="text" name="otp" maxlength="6" pattern="[0-9]{6}" inputmode="numeric"
+                            placeholder="Enter 6-digit OTP" required>
+
+                        <label>Delivery Photo</label>
+                        <input type="file" name="delivery_proof" accept="image/jpeg,image/png,image/webp" required>
+
+                        <button type="submit" class="delivery-btn">
+                            Confirm Delivery
+                        </button>
+
+                    </form>
+                </div>
+
+                {% endif %}
+
+                {% if notification.food_request.status == "DELIVERED" %}
+                <span class="delivered-label">✓ Delivery Completed</span>
+                {% endif %}
+
+                {% endif %}
+
+
+            </div>
+
+            {% endfor %}
+
+            {% else %}
+
+            <div class="dashboard-card empty-state">
+                <p>No notifications yet.</p>
+            </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer>
+        FoodBridge © 2026 · Reducing food waste, sharing hope.
+    </footer>
+
+</body>
+
+</html>

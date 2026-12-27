@@ -1,0 +1,201 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | FoodBridge</title>
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+
+    <style>
+        body.auth-page,
+        .auth-container {
+            min-height: 100vh;
+            background-color: #f8f9f6 !important;
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(45, 90, 67, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(20, 54, 40, 0.12) 0%, transparent 45%),
+                radial-gradient(#c6d6cd 1px, transparent 1px) !important;
+            background-size: auto, auto, 24px 24px !important;
+        }
+
+        .login-messages {
+            margin-bottom: 20px;
+        }
+
+        .login-message {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            background: #f8e9e7;
+            color: #a33e36;
+            font-size: 14px;
+        }
+
+        .auth-card {
+            max-width: 440px;
+            width: 100%;
+            padding: 44px 40px !important;
+            background: #ffffff;
+            border: 1px solid #d5e2da;
+            border-radius: 24px;
+            box-shadow: 0 24px 60px rgba(14, 38, 28, 0.10);
+        }
+
+        .auth-heading {
+            margin-bottom: 28px;
+        }
+
+        .auth-heading .eyebrow {
+            display: inline-block;
+            margin-bottom: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #2d5a43;
+        }
+
+        .auth-heading h1 {
+            margin: 0 0 8px;
+        }
+
+        .auth-heading p {
+            margin: 0;
+            color: #4b6156;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 18px;
+        }
+
+        .form-field label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #143628;
+        }
+
+        .form-field input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d5e2da;
+            border-radius: 10px;
+            font-size: 0.96rem;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-field input:focus {
+            border-color: #143628;
+            box-shadow: 0 0 0 3px rgba(20, 54, 40, 0.10);
+        }
+
+        .auth-button {
+            width: 100%;
+            margin-top: 8px;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 10px;
+            background: #143628;
+            color: #ffffff;
+            font-size: 0.96rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .auth-button:hover {
+            background: #0e261c;
+            transform: translateY(-1px);
+        }
+
+        .auth-footer {
+            margin: 24px 0 0;
+            padding-top: 20px;
+            border-top: 1px solid #e6efe9;
+            text-align: center;
+            color: #4b6156;
+            font-size: 0.92rem;
+        }
+
+        .auth-footer a {
+            all: unset !important;
+            color: #143628 !important;
+            font-weight: 700 !important;
+            margin-left: 6px !important;
+            cursor: pointer !important;
+            text-decoration: underline !important;
+        }
+
+        .auth-footer a:hover {
+            color: #2d5a43 !important;
+        }
+    </style>
+</head>
+
+<body class="auth-page">
+
+    <header class="auth-header">
+        <a href="/" class="brand">FoodBridge<span>.</span></a>
+        <a href="/" class="back-link">Back to Home</a>
+    </header>
+
+    <main class="auth-container">
+        <section class="auth-card">
+
+            <div class="auth-heading">
+                <span class="eyebrow">WELCOME BACK</span>
+                <h1>Good to see you.</h1>
+                <p>Sign in to continue making a difference.</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if messages %}
+                <div class="login-messages">
+                    {% for message in messages %}
+                    <div class="login-message">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if error %}
+                <div class="login-message">
+                    Invalid username or password. Please try again.
+                </div>
+                {% endif %}
+
+                <div class="form-field">
+                    <label for="id_username">Username</label>
+                    <input type="text" name="username" id="id_username" placeholder="Enter your username" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="id_password">Password</label>
+                    <input type="password" name="password" id="id_password" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Sign In →
+                </button>
+            </form>
+
+            <p class="auth-footer">
+                New to FoodBridge?
+                <a href="/accounts/register/">Create an account</a>
+            </p>
+
+        </section>
+    </main>
+
+</body>
+
+</html>
