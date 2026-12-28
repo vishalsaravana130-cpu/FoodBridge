@@ -437,7 +437,10 @@
                 {% endif %}
             </a>
             {% else %}
-            <a href="{% url 'register_organization' %}">Get Started</a>
+            <a href="{% url 'register' %}" class="back-link"
+                style="background:#153F32;color:#ffffff;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:600;display:inline-block;">Get
+                Started</a>
+
             {% endif %}
         </div>
     </header>
