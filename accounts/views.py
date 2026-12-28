@@ -156,7 +156,7 @@ def ngo_dashboard(request):
 
     return render(
         request,
-        "accounts/ngo_dashboard.html",
+        "accounts/NGO_dashboard.html",
         {
             "organization": organization,
             "notifications": notifications,
