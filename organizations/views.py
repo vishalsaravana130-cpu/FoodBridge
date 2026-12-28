@@ -6,13 +6,16 @@ from django.db.models import Sum
 from django.utils import timezone
 from django.utils.crypto import get_random_string
 from secrets import compare_digest
-
+from django.core.mail import send_mail
+from django.conf import settings
 from .forms import FoodDonationForm
 from .models import (
+    Organization,
     OrganizationMembership,
     FoodDonation,
     FoodRequest,
     Notification,
+    DonorOffer,
 )
 
 
@@ -91,7 +94,6 @@ def available_food(request):
             "donations": donations,
         }
     )
-
 
 
 @login_required
@@ -375,3 +377,144 @@ def donation_history(request):
             "donations": donations,
         }
     )
+
+
+def donate_food_public(request):
+    if request.method == "POST":
+        offer = DonorOffer.objects.create(
+            donor_name=request.POST.get("donor_name"),
+            donor_phone=request.POST.get("donor_phone"),
+            donor_email=request.POST.get("donor_email", ""),
+            food_name=request.POST.get("food_name"),
+            category=request.POST.get("category", "COOKED"),
+            quantity=request.POST.get("quantity"),
+            quantity_unit=request.POST.get("quantity_unit", "servings"),
+            pickup_address=request.POST.get("pickup_address"),
+            city=request.POST.get("city"),
+            available_until=request.POST.get("available_until"),
+            notes=request.POST.get("notes", ""),
+            food_image=request.FILES.get("food_image"),
+        )
+
+        approved_ngos = Organization.objects.filter(
+            organization_type=Organization.OrganizationType.NGO,
+            verification_status=Organization.VerificationStatus.APPROVED,
+        )
+        for ngo in approved_ngos:
+            Notification.objects.create(
+                organization=ngo,
+                title=f"New Donor Offer: {offer.food_name}",
+                message=(
+                    f"{offer.donor_name} ({offer.donor_phone}) has {offer.quantity} "
+                    f"{offer.quantity_unit} of {offer.food_name} available in {offer.city}."
+                ),
+            )
+
+        return render(request, "organizations/donate_success.html", {"offer": offer})
+
+    return render(request, "organizations/donate_food_public.html")
+
+
+@login_required
+def accept_donor_offer(request, offer_id):
+    if request.method != "POST":
+        return redirect("/accounts/ngo-dashboard/")
+
+    membership = OrganizationMembership.objects.filter(
+        user=request.user,
+        organization__organization_type="NGO",
+        organization__verification_status="APPROVED"
+    ).select_related("organization").first()
+
+    if not membership:
+        return redirect("/accounts/pending/")
+
+    with transaction.atomic():
+        offer = get_object_or_404(
+            DonorOffer.objects.select_for_update(),
+            pk=offer_id,
+            status=DonorOffer.OfferStatus.PENDING,
+        )
+
+        otp = get_random_string(length=6, allowed_chars="0123456789")
+        offer.status = DonorOffer.OfferStatus.ACCEPTED
+        offer.accepted_by_ngo = membership.organization
+        offer.pickup_otp = otp
+        offer.save()
+
+    if offer.donor_email:
+        send_mail(
+            subject=f'Donation Accepted: {offer.food_name} (Pickup OTP: {otp})',
+            message=(
+                f'Hi {offer.donor_name},\n\n'
+                f'{membership.organization.name} has accepted your surplus food offer '
+                f'({offer.quantity} {offer.quantity_unit} of {offer.food_name}).\n\n'
+                f'Your Pickup OTP: {otp}\n'
+                f'Please share this OTP with the NGO volunteer when they pick up the food.\n\n'
+                f'NGO Contact Details:\n'
+                f'Phone: {membership.organization.phone}\n'
+                f'Email: {membership.organization.email}\n\n'
+                f'Thank you for sharing meals with FoodBridge!'
+            ),
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[offer.donor_email],
+            fail_silently=True,
+        )
+
+    messages.success(
+        request,
+        f"Accepted '{offer.food_name}'! Pickup OTP emailed to {offer.donor_email or 'donor'}. Enter it after pickup to list the food."
+    )
+    return redirect("/accounts/ngo-dashboard/")
+
+
+@login_required
+def confirm_donor_pickup(request, offer_id):
+    if request.method != "POST":
+        return redirect("/accounts/ngo-dashboard/")
+
+    membership = OrganizationMembership.objects.filter(
+        user=request.user,
+        organization__organization_type="NGO",
+        organization__verification_status="APPROVED"
+    ).select_related("organization").first()
+
+    if not membership:
+        return redirect("/accounts/pending/")
+
+    entered_otp = request.POST.get("pickup_otp", "").strip()
+
+    with transaction.atomic():
+        offer = get_object_or_404(
+            DonorOffer.objects.select_for_update(),
+            pk=offer_id,
+            accepted_by_ngo=membership.organization,
+            status=DonorOffer.OfferStatus.ACCEPTED,
+        )
+
+        if not offer.pickup_otp or not compare_digest(entered_otp, offer.pickup_otp):
+            messages.error(request, "Incorrect Pickup OTP.")
+            return redirect("/accounts/ngo-dashboard/")
+
+        offer.status = DonorOffer.OfferStatus.PICKED_UP
+        offer.pickup_otp = ""
+        offer.save()
+
+        # Only list the food for recipients after pickup OTP is verified
+        FoodDonation.objects.create(
+            ngo=membership.organization,
+            food_name=offer.food_name,
+            category=offer.category,
+            description=f"Donated by {offer.donor_name} ({offer.donor_phone}). {offer.notes}".strip(),
+            quantity=offer.quantity,
+            quantity_unit=offer.quantity_unit,
+            prepared_at=timezone.now(),
+            available_until=offer.available_until,
+            status=FoodDonation.DonationStatus.AVAILABLE,
+        )
+
+    messages.success(
+        request,
+        f"Pickup confirmed for '{offer.food_name}' from {offer.donor_name}! It is now live for recipients."
+    )
+    return redirect("/accounts/ngo-dashboard/")

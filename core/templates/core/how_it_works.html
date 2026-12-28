@@ -1,0 +1,280 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works | FoodBridge</title>
+    <style>
+        :root {
+            --fb-forest: #143628;
+            --fb-forest-dark: #0a1f16;
+            --fb-sage: #2d6a4f;
+            --fb-cream: #f2f5f1;
+            --fb-border: #c5d6cb;
+            --fb-text: #14241d;
+            --fb-muted: #41594e;
+        }
+
+        body {
+            background-color: var(--fb-cream);
+            color: var(--fb-text);
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9f6;
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(45, 90, 67, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(20, 54, 40, 0.12) 0%, transparent 45%),
+                radial-gradient(#c6d6cd 1px, transparent 1px);
+            background-size: auto, auto, 24px 24px;
+            color: var(--fb-text);
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        }
+
+
+        .hiw-hero h1 {
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            margin: 0 0 12px;
+            letter-spacing: -0.02em;
+            color: #ffffff !important;
+        }
+
+        .hiw-cta h2 {
+            margin: 0 0 10px;
+            font-size: 1.65rem;
+            color: #ffffff !important;
+        }
+
+
+        .hiw-hero {
+            background: radial-gradient(circle at 50% 10%, #2d6a4f 0%, #113224 44%, #071710 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 64px 24px 56px;
+        }
+
+        .hiw-hero h1 {
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            margin: 0 0 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .hiw-hero p {
+            color: #cfe3d8;
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.06rem;
+            line-height: 1.6;
+        }
+
+        .hiw-container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 48px 24px 64px;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            margin-bottom: 44px;
+        }
+
+        .step-card {
+            background: #ffffff;
+            border: 1px solid var(--fb-border);
+            border-radius: 18px;
+            padding: 28px 24px;
+            box-shadow: 0 10px 26px rgba(15, 43, 31, 0.06);
+        }
+
+        .step-badge {
+            display: inline-block;
+            background: #e3eee7;
+            color: var(--fb-forest);
+            font-weight: 800;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+
+        .step-card h3 {
+            margin: 0 0 10px;
+            font-size: 1.25rem;
+            color: var(--fb-forest-dark);
+        }
+
+        .step-card p {
+            margin: 0;
+            color: var(--fb-muted);
+            line-height: 1.55;
+            font-size: 0.98rem;
+        }
+
+        .roles-box {
+            background: #ffffff;
+            border: 1px solid var(--fb-border);
+            border-radius: 20px;
+            padding: 36px 32px;
+            margin-bottom: 40px;
+        }
+
+        .roles-box h2 {
+            margin: 0 0 16px;
+            color: var(--fb-forest-dark);
+            font-size: 1.5rem;
+        }
+
+        .roles-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .role-item h4 {
+            margin: 0 0 6px;
+            color: var(--fb-sage);
+            font-size: 1.05rem;
+        }
+
+        .role-item p {
+            margin: 0;
+            color: var(--fb-muted);
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        .hiw-cta {
+            text-align: center;
+            background: linear-gradient(135deg, #0f2b1f 0%, #1d4e39 100%);
+            color: #ffffff;
+            border-radius: 22px;
+            padding: 40px 24px;
+        }
+
+        .hiw-cta h2 {
+            margin: 0 0 10px;
+            font-size: 1.65rem;
+        }
+
+        .hiw-cta p {
+            margin: 0 0 24px;
+            color: #d4e6dc;
+        }
+
+        .hiw-cta a {
+            display: inline-block;
+            background: #ffffff;
+            color: var(--fb-forest-dark);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 13px 28px;
+            border-radius: 999px;
+        }
+
+        @media (max-width: 850px) {
+
+            .steps-grid,
+            .roles-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>FoodBridge</h2>
+        <nav>
+            <a href="/">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'how_it_works' %}">How It Works</a>
+            {% if user.is_authenticated %}
+            <a href="{% url 'available_food' %}">Find Food</a>
+            {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            {% endif %}
+        </nav>
+        <div class="header-right">
+            {% if not user.is_authenticated %}
+            <a href="/accounts/register/" class="back-link"
+                style="background:#153F32;color:#ffffff;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:600;display:inline-block;">Get
+                Started</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <section class="hiw-hero">
+        <h1>How FoodBridge Works</h1>
+        <p>A simple, verified 3-step relay that moves surplus meals from donors to people who need them—with full
+            accountability.</p>
+    </section>
+
+    <main class="hiw-container">
+        <section class="steps-grid">
+            <div class="step-card">
+                <span class="step-badge">Step 01 · Donate</span>
+                <h3>Surplus Food Is Listed</h3>
+                <p>Donors or verified NGOs post available surplus food along with exact quantities, pickup location, and
+                    expiration deadlines.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-badge">Step 02 · Match &amp; Claim</span>
+                <h3>NGOs Coordinate &amp; Recipients Request</h3>
+                <p>Verified organizations get notified in real time, review available meals, and claim the quantity they
+                    need before the deadline.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-badge">Step 03 · Deliver with Proof</span>
+                <h3>Verified Handover</h3>
+                <p>Every delivery is confirmed using a secure 6-digit OTP and photo proof so donors, NGOs, and admins
+                    know the food arrived safely.</p>
+            </div>
+        </section>
+
+        <section class="roles-box">
+            <h2>Who Does What?</h2>
+            <div class="roles-list">
+                <div class="role-item">
+                    <h4>Donors</h4>
+                    <p>Supply surplus food from events, restaurants, or homes so good meals never go to waste.</p>
+                </div>
+                <div class="role-item">
+                    <h4>NGOs (The Bridge)</h4>
+                    <p>Get notified about available food, manage listings, coordinate logistics, and connect meals to
+                        verified recipients.</p>
+                </div>
+                <div class="role-item">
+                    <h4>Recipient Organizations</h4>
+                    <p>Orphanages, shelters, and community kitchens that receive the food, serve it, and confirm
+                        delivery with OTP proof.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="hiw-cta">
+            <h2>Ready to help reduce food waste?</h2>
+            <p>Join as a verified NGO or recipient organization to start rescuing meals.</p>
+            <a href="/accounts/register/">Get Started →</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 FoodBridge. Together, we make a difference.</p>
+    </footer>
+
+</body>
+
+</html>

@@ -38,4 +38,18 @@ urlpatterns = [
         views.donation_history,
         name="donation_history"
     ),
+    path('donate/', views.donate_food_public, name='donate_food_public'),
+    path(
+    "accept-donor-offer/<int:offer_id>/",
+    views.accept_donor_offer,
+    name="accept_donor_offer",
+    ),
+    path(
+    "confirm-donor-pickup/<int:offer_id>/",
+    views.confirm_donor_pickup,
+    name="confirm_donor_pickup",
+    ),
+
+
+
 ]

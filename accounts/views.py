@@ -1,17 +1,16 @@
 from django.shortcuts import get_object_or_404, render, redirect
 from django.contrib import messages
-from django.contrib.auth import authenticate, login
-from django.db import transaction
-from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login, logout
+from django.db import transaction
 from django.contrib.auth.decorators import login_required, user_passes_test
+
 from .forms import OrganizationRegistrationForm
 from organizations.models import (
+    DonorOffer,
     Organization,
     OrganizationMembership,
     Notification,
     FoodRequest,
-    
 )
 
 
@@ -112,7 +111,6 @@ def login_view(request):
     return render(request, "accounts/login.html")
 
 
-
 @login_required
 def pending_approval(request):
     membership = OrganizationMembership.objects.filter(
@@ -154,10 +152,21 @@ def ngo_dashboard(request):
         organization=organization
     ).order_by("-created_at")
 
+    donor_offers = DonorOffer.objects.filter(
+        status=DonorOffer.OfferStatus.PENDING
+    ).order_by("-created_at")
+
+    accepted_donor_offers = DonorOffer.objects.filter(
+        accepted_by_ngo=organization,
+        status=DonorOffer.OfferStatus.ACCEPTED,
+    ).order_by("-created_at")
+
     return render(
         request,
         "accounts/NGO_dashboard.html",
         {
+            "donor_offers": donor_offers,
+            "accepted_donor_offers": accepted_donor_offers,
             "organization": organization,
             "notifications": notifications,
             "unread_count": notifications.filter(is_read=False).count(),
@@ -197,7 +206,6 @@ def recipient_dashboard(request):
             "approved_requests": approved_requests,
         }
     )
-
 
 
 @login_required
@@ -250,11 +258,12 @@ def mark_notification_read(request, notification_id):
     notification.is_read = True
     notification.save(update_fields=["is_read"])
 
-
     if membership.organization.organization_type == "NGO":
         return redirect("/accounts/ngo-dashboard/#notifications")
 
     return redirect("/accounts/recipient-dashboard/#notifications")
+
+
 @login_required
 def mark_all_notifications_read(request):
     if request.method != "POST":
@@ -277,8 +286,6 @@ def mark_all_notifications_read(request):
         return redirect("/accounts/ngo-dashboard/#notifications")
 
     return redirect("/accounts/recipient-dashboard/#notifications")
-
-
 
 
 @login_required
@@ -336,6 +343,8 @@ def recipient_donation_history(request):
             "donations": donations,
         }
     )
+
+
 @login_required
 def logout_view(request):
     if request.method == "POST":
@@ -343,6 +352,7 @@ def logout_view(request):
         messages.success(request, "You have been logged out.")
         return redirect("login")
     return redirect("/")
+
 
 def is_admin(user):
     return user.is_authenticated and (user.is_superuser or user.is_staff)
@@ -358,12 +368,22 @@ def admin_dashboard(request):
         verification_status="PENDING"
     ).order_by("-id")
 
+    donor_offers = DonorOffer.objects.select_related(
+        "accepted_by_ngo"
+    ).order_by("-created_at")
+
+    delivered_requests = FoodRequest.objects.filter(
+        status="DELIVERED"
+    ).select_related("donation", "recipient").order_by("-id")
+
     return render(
         request,
         "accounts/admin_dashboard.html",
         {
             "pending_orgs": pending_orgs,
             "other_orgs": other_orgs,
+            "donor_offers": donor_offers,
+            "delivered_requests": delivered_requests,
         }
     )
 

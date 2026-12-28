@@ -166,7 +166,7 @@
             font-weight: 700;
         }
 
-        /* Organization Cards */
+        /* Organization & Photo Cards */
         .card {
             background: #ffffff;
             border: 1px solid #e5e2d8;
@@ -179,6 +179,41 @@
             align-items: center;
             gap: 20px;
             flex-wrap: wrap;
+        }
+
+        .media-card-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .thumb {
+            width: 84px;
+            height: 84px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid #d5e2da;
+            flex-shrink: 0;
+            display: block;
+        }
+
+        .thumb-placeholder {
+            width: 84px;
+            height: 84px;
+            border-radius: 12px;
+            background: #f1f5ef;
+            border: 1px dashed #c8d2cb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-align: center;
+            flex-shrink: 0;
+            padding: 6px;
         }
 
         .org-info h3 {
@@ -376,6 +411,71 @@
         {% empty %}
         <div class="empty-state">
             No organizations have been reviewed yet.
+        </div>
+        {% endfor %}
+
+        <h2 class="section-title section-spacer">Donor Food Offers &amp; Photos</h2>
+
+        {% for offer in donor_offers %}
+        <div class="card">
+            <div class="media-card-left">
+                {% if offer.food_image %}
+                <a href="{{ offer.food_image.url }}" target="_blank">
+                    <img src="{{ offer.food_image.url }}" alt="{{ offer.food_name }}" class="thumb">
+                </a>
+                {% else %}
+                <div class="thumb-placeholder">No photo</div>
+                {% endif %}
+                <div class="org-info">
+                    <h3>{{ offer.food_name }} ({{ offer.quantity }} {{ offer.quantity_unit }})</h3>
+                    <div class="org-meta">
+                        <strong>Donor:</strong> {{ offer.donor_name }} &nbsp;•&nbsp; {{ offer.donor_phone }}<br>
+                        <strong>Pickup:</strong> {{ offer.pickup_address }}, {{ offer.city }}
+                        {% if offer.accepted_by_ngo %}<br><strong>Accepted by:</strong> {{ offer.accepted_by_ngo.name
+                        }}{% endif %}
+                    </div>
+                </div>
+            </div>
+            <div>
+                {% if offer.status == "PENDING" %}
+                <span class="badge badge-pending">Pending</span>
+                {% else %}
+                <span class="badge badge-approved">{{ offer.status }}</span>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            No donor food offers yet.
+        </div>
+        {% endfor %}
+
+        <h2 class="section-title section-spacer">Completed Deliveries &amp; Proof Photos</h2>
+
+        {% for req in delivered_requests %}
+        <div class="card">
+            <div class="media-card-left">
+                {% if req.delivery_proof %}
+                <a href="{{ req.delivery_proof.url }}" target="_blank">
+                    <img src="{{ req.delivery_proof.url }}" alt="Delivery Proof" class="thumb">
+                </a>
+                {% else %}
+                <div class="thumb-placeholder">No proof</div>
+                {% endif %}
+                <div class="org-info">
+                    <h3>{{ req.donation.food_name }}</h3>
+                    <div class="org-meta">
+                        <strong>Recipient:</strong> {{ req.recipient.name }}
+                    </div>
+                </div>
+            </div>
+            <div>
+                <span class="badge badge-approved">Delivered</span>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            No completed deliveries yet.
         </div>
         {% endfor %}
     </main>

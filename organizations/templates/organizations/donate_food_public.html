@@ -1,0 +1,228 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Surplus Food | FoodBridge</title>
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+    <style>
+        body {
+            background-color: #f8f9f6;
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(45, 90, 67, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(20, 54, 40, 0.12) 0%, transparent 45%),
+                radial-gradient(#c6d6cd 1px, transparent 1px);
+            background-size: auto, auto, 24px 24px;
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            color: #14241d;
+        }
+
+        .donor-wrap {
+            max-width: 680px;
+            margin: 48px auto 72px;
+            padding: 0 20px;
+        }
+
+        .donor-card {
+            background: #ffffff;
+            border: 1px solid #d5e2da;
+            border-radius: 22px;
+            padding: 38px 36px;
+            box-shadow: 0 20px 50px rgba(14, 38, 28, 0.08);
+        }
+
+        .donor-card .eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #2d6a4f;
+            margin-bottom: 8px;
+        }
+
+        .donor-card h1 {
+            margin: 0 0 8px;
+            color: #102D25;
+            font-size: 1.9rem;
+            letter-spacing: -0.02em;
+        }
+
+        .donor-card p.subtitle {
+            margin: 0 0 28px;
+            color: #4b6156;
+            line-height: 1.5;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 16px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #143628;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 11px 14px;
+            border: 1px solid #d5e2da;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #143628;
+            box-shadow: 0 0 0 3px rgba(20, 54, 40, 0.10);
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 8px;
+            padding: 14px 24px;
+            background: #143628;
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .submit-btn:hover {
+            background: #0e261c;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .donor-card {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>FoodBridge</h2>
+        <nav>
+            <a href="/">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'how_it_works' %}">How It Works</a>
+            <a href="{% url 'login' %}">Login</a>
+        </nav>
+    </header>
+
+    <main class="donor-wrap">
+        <div class="donor-card">
+            <span class="eyebrow">Share Surplus Meals</span>
+            <h1>Donate Food</h1>
+            <p class="subtitle">List your surplus food below. Verified NGOs in the FoodBridge network will be notified
+                immediately to coordinate pickup.</p>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="donor_name">Your Name / Organization *</label>
+                        <input type="text" id="donor_name" name="donor_name" placeholder="e.g. Spice Garden / Rahul"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="donor_phone">Phone Number *</label>
+                        <input type="tel" id="donor_phone" name="donor_phone" placeholder="e.g. 9876543210" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="donor_email">Email (optional)</label>
+                        <input type="email" id="donor_email" name="donor_email" placeholder="you@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="food_name">Food Item(s) *</label>
+                        <input type="text" id="food_name" name="food_name" placeholder="e.g. Veg Pulao & Dal" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" name="category" required>
+                            <option value="COOKED">Cooked Food</option>
+                            <option value="PACKAGED">Packaged Food</option>
+                            <option value="RAW">Raw Food</option>
+                            <option value="BAKERY">Bakery Items</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Quantity *</label>
+                        <input type="number" id="quantity" name="quantity" min="1" placeholder="e.g. 50" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity_unit">Unit *</label>
+                        <input type="text" id="quantity_unit" name="quantity_unit" value="servings" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="pickup_address">Pickup Address *</label>
+                        <textarea id="pickup_address" name="pickup_address" rows="2"
+                            placeholder="Street, landmark, area" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <input type="text" id="city" name="city" placeholder="e.g. Bengaluru" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="available_until">Available Until *</label>
+                        <input type="datetime-local" id="available_until" name="available_until" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="notes">Additional Notes (optional)</label>
+                        <textarea id="notes" name="notes" rows="2"
+                            placeholder="Packaging details, allergens, best pickup window..."></textarea>
+                        <label for="food_image">Food Photo (for NGO verification)</label>
+                        <input type="file" id="food_image" name="food_image" accept="image/*" required>
+
+                    </div>
+                </div>
+
+
+                <button type="submit" class="submit-btn">Notify Verified NGOs →</button>
+            </form>
+        </div>
+    </main>
+
+</body>
+
+</html>

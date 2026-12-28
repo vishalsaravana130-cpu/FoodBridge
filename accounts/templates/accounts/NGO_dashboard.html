@@ -257,6 +257,7 @@
             font-size: 23px;
         }
 
+
         .notification-count {
             background: #e5eee5;
             color: #285c43;
@@ -531,6 +532,60 @@
             </a>
 
         </section>
+
+        {% if donor_offers %}
+        <section style="margin-bottom: 36px;">
+            <h2 style="font-size: 23px; margin-bottom: 20px;">Pending Donor Offers</h2>
+            {% for offer in donor_offers %}
+            <div style="background:#fff; border:1px solid #d5e2da; border-radius:16px; padding:20px 24px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:16px; flex:1; min-width:240px;">
+                    {% if offer.food_image %}
+                    <img src="{{ offer.food_image.url }}" alt="{{ offer.food_name }}" style="width:76px; height:76px; object-fit:cover; border-radius:12px; border:1px solid #d5e2da; flex-shrink:0;">
+                    {% endif %}
+                    <div>
+                        <h3 style="margin:0 0 6px; color:#102D25;">{{ offer.food_name }} ({{ offer.quantity }} {{ offer.quantity_unit }})</h3>
+                        <p style="margin:0 0 4px; color:#4b6156;">
+                            <strong>Donor:</strong> {{ offer.donor_name }} · {{ offer.donor_phone }}
+                        </p>
+                        <p style="margin:0; color:#4b6156; font-size:0.9rem;">
+                            <strong>Pickup:</strong> {{ offer.pickup_address }}, {{ offer.city }} · Until {{ offer.available_until|date:"d M Y, h:i A" }}
+                        </p>
+                    </div>
+                </div>
+                <form method="POST" action="{% url 'accept_donor_offer' offer.id %}">
+                    {% csrf_token %}
+                    <button type="submit" style="background:#143628; color:#fff; border:none; padding:10px 22px; border-radius:999px; font-weight:700; cursor:pointer;">
+                        Accept &amp; List →
+                    </button>
+                </form>
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if accepted_donor_offers %}
+        <section style="margin-bottom: 36px;">
+            <h2 style="font-size: 23px; margin-bottom: 20px;">Awaiting Donor Pickup</h2>
+            {% for offer in accepted_donor_offers %}
+            <div style="background:#fff; border:1px solid #d5e2da; border-radius:16px; padding:20px 24px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+                <div>
+                    <h3 style="margin:0 0 6px; color:#102D25;">{{ offer.food_name }} ({{ offer.quantity }} {{ offer.quantity_unit }})</h3>
+                    <p style="margin:0; color:#4b6156; font-size:0.9rem;">
+                        <strong>Donor:</strong> {{ offer.donor_name }} · {{ offer.donor_phone }} · {{ offer.pickup_address }}, {{ offer.city }}
+                    </p>
+                </div>
+                <form method="POST" action="{% url 'confirm_donor_pickup' offer.id %}" style="display:flex; gap:10px; align-items:center;">
+                    {% csrf_token %}
+                    <input type="text" name="pickup_otp" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" placeholder="Pickup OTP" required style="width:120px; padding:9px 12px; border:1px solid #cbd9ce; border-radius:8px;">
+                    <button type="submit" style="background:#143628; color:#fff; border:none; padding:10px 18px; border-radius:999px; font-weight:700; cursor:pointer;">
+                        Confirm Pickup
+                    </button>
+                </form>
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
 
         <section id="notifications" class="dashboard-section">
 

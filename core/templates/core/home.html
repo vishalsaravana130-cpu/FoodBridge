@@ -419,6 +419,7 @@
         <nav>
             <a href="/">Home</a>
             <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'how_it_works' %}">How It Works</a>
             {% if user.is_authenticated %}
             <a href="{% url 'available_food' %}">Find Food</a>
             <a href="{{ dashboard_url }}">Dashboard</a>
@@ -427,6 +428,7 @@
             <a href="{% url 'login' %}">Login</a>
             {% endif %}
         </nav>
+
 
         <div class="header-right">
             {% if user.is_authenticated %}
@@ -462,11 +464,11 @@
                 <a href="{% url 'create_food_donation' %}" class="btn-primary">Donate Food</a>
                 <a href="{% url 'available_food' %}" class="btn-secondary">Find Food</a>
                 {% else %}
-                <a href="#login-required" onclick="showLoginNotice(event)" class="btn-primary">Donate Food</a>
+                <a href="{% url 'donate_food_public' %}" class="btn-primary">Donate Food</a>
                 <a href="#login-required" onclick="showLoginNotice(event)" class="btn-secondary">Find Food</a>
                 {% endif %}
             </div>
-        </div>
+
     </section>
 
     <main class="cards-band">
@@ -512,7 +514,10 @@
 
             <section id="mission" class="mission-strip reveal">
                 <div>
-                    <h2 style="color: #ffffff !important;">Our Mission</h2>
+                    <h2 style="color: #102D25 !important;">Our Mission : Zero Waste, Zero Hunger.
+
+                    </h2>
+
                     <p>
                         FoodBridge connects donors, NGOs, and recipient organizations to
                         make surplus food safely and quickly accessible to those in need.

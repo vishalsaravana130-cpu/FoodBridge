@@ -84,8 +84,12 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
+        'OPTIONS': {
+            'timeout': 20,
+        },
     }
 }
+
 
 
 # Password validation
@@ -132,9 +136,17 @@ STORAGES = {
 # Email
 MAILERS = {
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        'OPTIONS': {
+            'host': 'smtp.gmail.com',
+            'port': 587,
+            'use_tls': True,
+            'username': os.environ.get('EMAIL_HOST_USER', 'vishalsaravana130@gmail.com'),
+            'password': os.environ.get('EMAIL_HOST_PASSWORD', 'xemtedgfnibcagog'),
+        },
     },
 }
+DEFAULT_FROM_EMAIL = os.environ.get('EMAIL_HOST_USER', 'vishalsaravana130@gmail.com')
 
 # Media files (uploaded documents & delivery proofs)
 MEDIA_URL = '/media/'

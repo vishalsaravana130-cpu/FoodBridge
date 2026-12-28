@@ -257,3 +257,59 @@ class Notification(models.Model):
 
     def __str__(self):
         return f'{self.organization.name} - {self.title}'
+class DonorOffer(models.Model):
+
+    class OfferStatus(models.TextChoices):
+        PENDING = 'PENDING', 'Pending Pickup'
+        ACCEPTED = 'ACCEPTED', 'Accepted by NGO'
+        PICKED_UP = 'PICKED_UP', 'Picked Up'
+        CANCELLED = 'CANCELLED', 'Cancelled'
+
+    donor_name = models.CharField(max_length=150)
+    donor_phone = models.CharField(max_length=15)
+    donor_email = models.EmailField(blank=True)
+
+    food_name = models.CharField(max_length=200)
+    category = models.CharField(
+        max_length=20,
+        choices=FoodDonation.FoodCategory.choices,
+        default=FoodDonation.FoodCategory.COOKED
+    )
+    quantity = models.PositiveIntegerField()
+    quantity_unit = models.CharField(max_length=30, default='servings')
+
+    pickup_address = models.TextField()
+    city = models.CharField(max_length=100)
+    available_until = models.DateTimeField()
+    notes = models.TextField(blank=True)
+    food_image = models.ImageField(
+        upload_to="donor_food_photos/",
+        blank=True,
+        null=True,
+    )
+    pickup_otp = models.CharField(
+        max_length=6,
+        blank=True,
+        default="",
+    )
+
+
+    accepted_by_ngo = models.ForeignKey(
+        Organization,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='accepted_donor_offers'
+    )
+
+    status = models.CharField(
+        max_length=20,
+        choices=OfferStatus.choices,
+        default=OfferStatus.PENDING
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.food_name} by {self.donor_name}'
+
