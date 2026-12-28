@@ -10,33 +10,87 @@
         .donations-container {
             max-width: 1100px;
             margin: 60px auto;
-            padding: 0 24px;
+            padding: 0 24px 60px;
+        }
+
+        .page-subtitle {
+            margin: 8px 0 32px;
+            color: #5c665f;
         }
 
         .donation-card {
             background: white;
             border: 1px solid #e1e9e1;
             border-radius: 16px;
-            padding: 28px;
-            margin: 20px 0;
+            padding: 28px 32px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
         }
 
-        .donation-card h2 {
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #edf0eb;
+        }
+
+        .card-header h2 {
             color: #173d30;
+            margin: 0;
+            font-size: 22px;
         }
 
         .status {
             display: inline-block;
-            padding: 7px 14px;
-            border-radius: 20px;
+            padding: 6px 14px;
+            border-radius: 999px;
             background: #e7f1e8;
             color: #246044;
-            font-weight: bold;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .donation-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px 28px;
+        }
+
+        .donation-meta p {
+            margin: 0;
+            color: #374151;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .donation-meta strong {
+            color: #173d30;
+        }
+
+        .donation-description {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px dashed #e1e9e1;
+            color: #5c665f;
+            font-size: 14.5px;
+            line-height: 1.6;
         }
 
         .back-link {
+            display: inline-block;
+            margin-top: 12px;
             color: #246044;
             font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
@@ -49,19 +103,25 @@
 
     <main class="donations-container">
         <h1>My Donations</h1>
-        <p>Manage and monitor the food shared by {{ organization.name }}.</p>
+        <p class="page-subtitle">Manage and monitor the food shared by {{ organization.name }}.</p>
 
         {% if donations %}
         {% for donation in donations %}
         <article class="donation-card">
-            <h2>{{ donation.food_name }}</h2>
-            <span class="status">{{ donation.get_status_display }}</span>
-            <p><strong>Category:</strong> {{ donation.get_category_display }}</p>
-            <p><strong>Quantity:</strong> {{ donation.quantity }} {{ donation.quantity_unit }}</p>
-            <p><strong>Available until:</strong> {{ donation.available_until|date:"d M Y, h:i A" }}</p>
-            <p><strong>Added:</strong> {{ donation.created_at|date:"d M Y, h:i A" }}</p>
+            <div class="card-header">
+                <h2>{{ donation.food_name }}</h2>
+                <span class="status">{{ donation.get_status_display }}</span>
+            </div>
+
+            <div class="donation-meta">
+                <p><strong>Category:</strong> {{ donation.get_category_display }}</p>
+                <p><strong>Quantity:</strong> {{ donation.quantity }} {{ donation.quantity_unit }}</p>
+                <p><strong>Available until:</strong> {{ donation.available_until|date:"d M Y, h:i A" }}</p>
+                <p><strong>Added:</strong> {{ donation.created_at|date:"d M Y, h:i A" }}</p>
+            </div>
+
             {% if donation.description %}
-            <p>{{ donation.description }}</p>
+            <p class="donation-description">{{ donation.description }}</p>
             {% endif %}
         </article>
         {% endfor %}

@@ -1,5 +1,4 @@
 {% load static %}
-<link rel="stylesheet" href="{% static 'core/style.css' %}">
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,34 +6,92 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Donation History | FoodBridge</title>
-    <link rel="stylesheet" href="/static/core/style.css">
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
     <style>
         .history-container {
             max-width: 1100px;
             margin: 60px auto;
-            padding: 0 24px;
+            padding: 0 24px 60px;
+        }
+
+        .page-subtitle {
+            margin: 8px 0 32px;
+            color: #5c665f;
         }
 
         .history-card {
             background: white;
             border: 1px solid #e1e9e1;
             border-radius: 16px;
-            padding: 28px;
-            margin: 20px 0;
+            padding: 28px 32px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #edf0eb;
+        }
+
+        .card-header h2 {
+            color: #173d30;
+            margin: 0;
+            font-size: 22px;
         }
 
         .status {
             display: inline-block;
-            padding: 7px 14px;
-            border-radius: 20px;
+            padding: 6px 14px;
+            border-radius: 999px;
             background: #e7f1e8;
             color: #246044;
-            font-weight: bold;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .history-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px 28px;
+        }
+
+        .history-meta p {
+            margin: 0;
+            color: #374151;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .history-meta strong {
+            color: #173d30;
+        }
+
+        .empty-state p {
+            margin: 0 0 8px 0;
+            color: #5c665f;
+        }
+
+        .empty-state p:last-child {
+            margin-bottom: 0;
         }
 
         .back-link {
+            display: inline-block;
+            margin-top: 12px;
             color: #246044;
             font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
@@ -47,20 +104,25 @@
 
     <main class="history-container">
         <h1>Donation History</h1>
-        <p>Completed food donations by {{ organization.name }}.</p>
+        <p class="page-subtitle">Completed food donations by {{ organization.name }}.</p>
 
         {% if donations %}
         {% for donation in donations %}
         <article class="history-card">
-            <h2>{{ donation.food_name }}</h2>
-            <span class="status">Delivery Completed</span>
-            <p><strong>Category:</strong> {{ donation.get_category_display }}</p>
-            <p><strong>Original quantity:</strong> {{ donation.quantity }} {{ donation.quantity_unit }}</p>
-            <p><strong>Added:</strong> {{ donation.created_at|date:"d M Y, h:i A" }}</p>
+            <div class="card-header">
+                <h2>{{ donation.food_name }}</h2>
+                <span class="status">Delivery Completed</span>
+            </div>
+
+            <div class="history-meta">
+                <p><strong>Category:</strong> {{ donation.get_category_display }}</p>
+                <p><strong>Original quantity:</strong> {{ donation.quantity }} {{ donation.quantity_unit }}</p>
+                <p><strong>Added:</strong> {{ donation.created_at|date:"d M Y, h:i A" }}</p>
+            </div>
         </article>
         {% endfor %}
         {% else %}
-        <div class="history-card">
+        <div class="history-card empty-state">
             <p>No completed donations yet.</p>
             <p>Your completed donations will appear here.</p>
         </div>

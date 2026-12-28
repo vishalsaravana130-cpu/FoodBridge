@@ -24,17 +24,19 @@ urlpatterns = [
         "donation-history/",
         views.recipient_donation_history,
         name="recipient_donation_history",
+    ),    path(
+        "donation-history/",
+        views.recipient_donation_history,
+        name="recipient_donation_history",
     ),
+    path("admin-dashboard/", views.admin_dashboard, name="admin_dashboard"),
+    path("admin-dashboard/<int:org_id>/<str:action>/", views.update_org_status, name="update_org_status"),
+    path(
+    "notifications/read-all/",
+    views.mark_all_notifications_read,
+    name="mark_all_notifications_read",
+),
+
 ]
 
 
-path(
-    "delivery-tracking/",
-    views.recipient_delivery_tracking,
-    name="recipient_delivery_tracking"
-),
-path(
-    "donation-history/",
-    views.recipient_donation_history,
-    name="recipient_donation_history"
-),

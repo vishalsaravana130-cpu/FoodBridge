@@ -34,6 +34,43 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        /* Header Bell & Actions */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .bell-link {
+            position: relative;
+            font-size: 20px;
+            text-decoration: none !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: transparent !important;
+            padding: 0 !important;
+            transition: background 0.2s ease;
+        }
+
+        .bell-link:hover {
+            background: #edf2ed !important;
+        }
+
+        .bell-dot {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 10px;
+            height: 10px;
+            background: #dc2626;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+        }
+
         /* Login Notice Banner */
         .login-notice {
             background-color: var(--fb-sage-soft);
@@ -80,7 +117,6 @@
             box-sizing: border-box;
         }
 
-        /* Dramatic Glowing Ring (about.google style, in emerald/mint) */
         .hero-banner::before {
             content: "";
             position: absolute;
@@ -195,7 +231,7 @@
             transform: translateY(-2px);
         }
 
-        /* Tinted Sage Band behind the 3-column grid (replaces plain white) */
+        /* Tinted Sage Band behind the 3-column grid */
         .cards-band {
             background-color: #f8f9f6;
             background-image:
@@ -220,7 +256,6 @@
             margin-bottom: 44px;
         }
 
-        /* Scoped overrides so core/style.css can't tint or pad the cards */
         main a.g-card,
         main a.g-card:first-of-type,
         main a.g-card:nth-of-type(2),
@@ -386,13 +421,25 @@
             <a href="{% url 'about' %}">About</a>
             {% if user.is_authenticated %}
             <a href="{% url 'available_food' %}">Find Food</a>
+            <a href="{{ dashboard_url }}">Dashboard</a>
             {% else %}
             <a href="#login-required" onclick="showLoginNotice(event)">Find Food</a>
-            {% endif %}
             <a href="{% url 'login' %}">Login</a>
+            {% endif %}
         </nav>
 
-        <a href="{% url 'register_organization' %}">Get Started</a>
+        <div class="header-right">
+            {% if user.is_authenticated %}
+            <a href="{{ dashboard_url }}#notifications" class="bell-link" title="Notifications">
+                🔔
+                {% if unread_count > 0 %}
+                <span class="bell-dot"></span>
+                {% endif %}
+            </a>
+            {% else %}
+            <a href="{% url 'register_organization' %}">Get Started</a>
+            {% endif %}
+        </div>
     </header>
 
     <div id="login-notice" class="login-notice" style="display: none;">
@@ -463,8 +510,7 @@
 
             <section id="mission" class="mission-strip reveal">
                 <div>
-                    <h2 style="color: #143628;">Our Mission: Zero wasted meals.</h2>
-
+                    <h2>Our Mission: Zero wasted meals.</h2>
                     <p>
                         FoodBridge connects donors, NGOs, and recipient organizations to
                         make surplus food safely and quickly accessible to those in need.

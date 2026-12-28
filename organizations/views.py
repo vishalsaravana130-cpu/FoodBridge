@@ -69,12 +69,19 @@ def available_food(request):
     if not membership:
         return redirect("/accounts/pending/")
 
-    donations = FoodDonation.objects.filter(
+    raw_donations = FoodDonation.objects.filter(
         status="AVAILABLE",
         available_until__gt=timezone.now(),
         ngo__organization_type="NGO",
         ngo__verification_status="APPROVED"
     ).select_related("ngo").order_by("-created_at")
+
+    donations = []
+    for donation in raw_donations:
+        committed_quantity = _get_committed_quantity(donation)
+        donation.remaining_quantity = max(donation.quantity - committed_quantity, 0)
+        if donation.remaining_quantity > 0:
+            donations.append(donation)
 
     return render(
         request,
@@ -84,6 +91,7 @@ def available_food(request):
             "donations": donations,
         }
     )
+
 
 
 @login_required

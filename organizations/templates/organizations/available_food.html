@@ -12,7 +12,7 @@
         .food-page {
             max-width: 1100px;
             margin: 45px auto;
-            padding: 0 24px;
+            padding: 0 24px 60px;
         }
 
         .food-heading {
@@ -24,16 +24,17 @@
 
         .food-heading h1 {
             color: white;
-            margin-top: 0;
+            margin: 0 0 8px 0;
         }
 
         .food-heading p {
             color: #dce8df;
+            margin: 4px 0 0 0;
         }
 
         .food-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
             gap: 22px;
             margin-top: 30px;
         }
@@ -41,25 +42,59 @@
         .food-card {
             background: white;
             border: 1px solid #e2e9e1;
-            border-radius: 14px;
-            padding: 25px;
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
         }
 
-        .food-card h2 {
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #edf0eb;
+        }
+
+        .card-header h2 {
             color: #194638;
-            margin-top: 0;
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .left-pill {
+            background: #e7f2e8;
+            color: #194638;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .left-pill.sold-out {
+            background: #fee2e2;
+            color: #991b1b;
         }
 
         .food-card p {
-            color: #687970;
-            line-height: 1.6;
+            color: #5c665f;
+            line-height: 1.5;
+            margin: 0 0 8px 0;
+            font-size: 14.5px;
+        }
+
+        .food-card strong {
+            color: #194638;
         }
 
         .food-card label {
             display: block;
-            margin: 15px 0 7px;
+            margin: 16px 0 8px;
             color: #194638;
             font-weight: 600;
+            font-size: 14px;
         }
 
         .food-card input {
@@ -68,22 +103,30 @@
             border: 1px solid #cbd9ce;
             border-radius: 8px;
             box-sizing: border-box;
+            font-size: 14px;
         }
 
         .request-button {
             width: 100%;
-            margin-top: 16px;
+            margin-top: 14px;
             padding: 13px;
             border: none;
             border-radius: 8px;
             background: #194638;
             color: white;
             font-weight: 600;
+            font-size: 14px;
             cursor: pointer;
+            transition: background 0.15s ease;
         }
 
         .request-button:hover {
             background: #38745A;
+        }
+
+        .request-button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
         }
 
         .empty-state {
@@ -93,17 +136,31 @@
             border-radius: 14px;
             text-align: center;
             color: #687970;
+            border: 1px solid #e2e9e1;
         }
 
-        .messages {
+        .messages-container {
             margin-top: 20px;
         }
 
-        .messages p {
-            padding: 12px;
-            border-radius: 8px;
-            background: #e7ede6;
-            color: #194638;
+        .alert {
+            padding: 13px 16px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .alert-success {
+            background: #e6f4ea;
+            color: #1d4430;
+            border: 1px solid #b7dfc3;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
         }
 
         .topbar {
@@ -112,6 +169,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border-bottom: 1px solid #e8ece6;
         }
 
         .topbar a {
@@ -138,9 +196,11 @@
         </section>
 
         {% if messages %}
-        <div class="messages">
+        <div class="messages-container">
             {% for message in messages %}
-            <p>{{ message }}</p>
+            <div class="alert {% if 'error' in message.tags %}alert-error{% else %}alert-success{% endif %}">
+                {{ message }}
+            </div>
             {% endfor %}
         </div>
         {% endif %}
@@ -150,52 +210,64 @@
         <section class="food-grid">
 
             {% for donation in donations %}
+            {% with available=donation.remaining_quantity %}
+
 
             <article class="food-card">
 
-                <h2>{{ donation.food_name }}</h2>
+                <div class="card-header">
+                    <h2>{{ donation.food_name }}</h2>
+                    {% if available > 0 %}
+                    <span class="left-pill">{{ available }} left</span>
+                    {% else %}
+                    <span class="left-pill sold-out">0 left</span>
+                    {% endif %}
+                </div>
 
                 <p><strong>NGO:</strong> {{ donation.ngo.name }}</p>
-
                 <p><strong>Category:</strong> {{ donation.get_category_display }}</p>
-
                 <p>
-                    <strong>Quantity:</strong>
+                    <strong>Total Quantity:</strong>
                     {{ donation.quantity }} {{ donation.quantity_unit }}
                 </p>
-
                 <p>
                     <strong>Description:</strong>
                     {{ donation.description|default:"No description provided." }}
                 </p>
-
                 <p>
                     <strong>Prepared:</strong>
                     {{ donation.prepared_at|date:"d M Y, h:i A" }}
                 </p>
-
                 <p>
                     <strong>Available until:</strong>
                     {{ donation.available_until|date:"d M Y, h:i A" }}
                 </p>
 
-                <form method="POST" action="{% url 'request_food' donation.id %}">
+                {% if available > 0 %}
+                <form method="POST" action="{% url 'request_food' donation.id %}"
+                    onsubmit="return checkQty(this, {{ available }})">
                     {% csrf_token %}
 
                     <label for="quantity-{{ donation.id }}">
-                        Requested quantity
+                        Requested quantity (max {{ available }})
                     </label>
 
-                    <input type="number" id="quantity-{{ donation.id }}" name="quantity" min="1"
-                        max="{{ donation.quantity }}" required placeholder="Enter quantity">
+                    <input type="number" id="quantity-{{ donation.id }}" name="quantity" min="1" max="{{ available }}"
+                        required placeholder="Enter quantity (1 - {{ available }})">
 
                     <button type="submit" class="request-button">
                         Request Food →
                     </button>
                 </form>
+                {% else %}
+                <button type="button" class="request-button" disabled>
+                    Fully Claimed
+                </button>
+                {% endif %}
 
             </article>
 
+            {% endwith %}
             {% endfor %}
 
         </section>
@@ -210,6 +282,29 @@
         {% endif %}
 
     </main>
+
+    <script>
+        function checkQty(form, maxQty) {
+            const val = parseInt(form.quantity.value, 10);
+            if (isNaN(val) || val < 1) {
+                alert("Please enter a valid quantity (at least 1).");
+                return false;
+            }
+            if (val > maxQty) {
+                alert("Only " + maxQty + " servings are left! Please request " + maxQty + " or fewer.");
+                return false;
+            }
+            return true;
+        }
+
+        // Auto-refresh every 30 seconds if user is not typing
+        setInterval(function () {
+            const active = document.activeElement;
+            if (!active || (active.tagName !== "INPUT" && active.tagName !== "TEXTAREA")) {
+                window.location.reload();
+            }
+        }, 30000);
+    </script>
 
 </body>
 
